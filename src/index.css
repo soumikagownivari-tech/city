@@ -1,0 +1,215 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    --background: 200 60% 94%;
+    --foreground: 220 20% 20%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 20% 20%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 20% 20%;
+
+    --primary: 200 80% 50%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 200 30% 90%;
+    --secondary-foreground: 220 20% 30%;
+
+    --muted: 200 20% 92%;
+    --muted-foreground: 220 10% 50%;
+
+    --accent: 35 100% 60%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 200 20% 85%;
+    --input: 200 20% 88%;
+    --ring: 200 80% 50%;
+
+    --radius: 1rem;
+
+    /* Weather-specific colors - vibrant multi-color gradients */
+    --weather-sunny-1: 45 100% 75%;
+    --weather-sunny-2: 30 100% 65%;
+    --weather-sunny-3: 15 100% 70%;
+    
+    --weather-cloudy-1: 240 30% 80%;
+    --weather-cloudy-2: 260 25% 70%;
+    --weather-cloudy-3: 220 35% 65%;
+    
+    --weather-rainy-1: 220 70% 65%;
+    --weather-rainy-2: 250 60% 55%;
+    --weather-rainy-3: 200 80% 50%;
+    
+    --weather-cold-1: 190 80% 80%;
+    --weather-cold-2: 210 70% 70%;
+    --weather-cold-3: 230 60% 75%;
+    
+    --weather-default-1: 280 60% 70%;
+    --weather-default-2: 320 50% 65%;
+    --weather-default-3: 200 70% 70%;
+
+    /* Glass effect */
+    --glass-bg: 0 0% 100% / 0.3;
+    --glass-border: 0 0% 100% / 0.4;
+    --glass-shadow: 220 60% 30% / 0.15;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 220 30% 12%;
+    --foreground: 200 20% 95%;
+
+    --card: 220 25% 18%;
+    --card-foreground: 200 20% 95%;
+
+    --popover: 220 25% 18%;
+    --popover-foreground: 200 20% 95%;
+
+    --primary: 200 80% 55%;
+    --primary-foreground: 220 30% 10%;
+
+    --secondary: 220 20% 25%;
+    --secondary-foreground: 200 20% 90%;
+
+    --muted: 220 20% 22%;
+    --muted-foreground: 200 15% 60%;
+
+    --accent: 35 100% 55%;
+    --accent-foreground: 220 30% 10%;
+
+    --destructive: 0 70% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 20% 25%;
+    --input: 220 20% 22%;
+    --ring: 200 80% 55%;
+
+    /* Weather dark mode - vibrant colors */
+    --weather-sunny-1: 45 90% 45%;
+    --weather-sunny-2: 30 85% 40%;
+    --weather-sunny-3: 15 80% 35%;
+    
+    --weather-cloudy-1: 240 40% 40%;
+    --weather-cloudy-2: 260 35% 35%;
+    --weather-cloudy-3: 220 45% 30%;
+    
+    --weather-rainy-1: 220 60% 35%;
+    --weather-rainy-2: 250 55% 30%;
+    --weather-rainy-3: 200 70% 35%;
+    
+    --weather-cold-1: 190 60% 40%;
+    --weather-cold-2: 210 55% 35%;
+    --weather-cold-3: 230 50% 38%;
+    
+    --weather-default-1: 280 50% 35%;
+    --weather-default-2: 320 45% 32%;
+    --weather-default-3: 200 60% 38%;
+
+    --glass-bg: 220 30% 20% / 0.5;
+    --glass-border: 200 30% 50% / 0.3;
+    --glass-shadow: 220 60% 5% / 0.4;
+
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-outfit antialiased;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply backdrop-blur-xl rounded-2xl border;
+    background: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.25);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  }
+
+  .weather-gradient-sunny {
+    background: linear-gradient(135deg, 
+      hsl(var(--weather-sunny-1)) 0%, 
+      hsl(var(--weather-sunny-2)) 50%, 
+      hsl(var(--weather-sunny-3)) 100%);
+  }
+
+  .weather-gradient-cloudy {
+    background: linear-gradient(135deg, 
+      hsl(var(--weather-cloudy-1)) 0%, 
+      hsl(var(--weather-cloudy-2)) 50%, 
+      hsl(var(--weather-cloudy-3)) 100%);
+  }
+
+  .weather-gradient-rainy {
+    background: linear-gradient(135deg, 
+      hsl(var(--weather-rainy-1)) 0%, 
+      hsl(var(--weather-rainy-2)) 50%, 
+      hsl(var(--weather-rainy-3)) 100%);
+  }
+
+  .weather-gradient-cold {
+    background: linear-gradient(135deg, 
+      hsl(var(--weather-cold-1)) 0%, 
+      hsl(var(--weather-cold-2)) 50%, 
+      hsl(var(--weather-cold-3)) 100%);
+  }
+
+  .weather-gradient-default {
+    background: linear-gradient(135deg, 
+      hsl(var(--weather-default-1)) 0%, 
+      hsl(var(--weather-default-2)) 50%, 
+      hsl(var(--weather-default-3)) 100%);
+  }
+}
+
+@layer utilities {
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  .animate-pulse-slow {
+    animation: pulse 3s ease-in-out infinite;
+  }
+
+  .animate-spin-slow {
+    animation: spin 8s linear infinite;
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
